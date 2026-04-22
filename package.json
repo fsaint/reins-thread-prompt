@@ -1,0 +1,44 @@
+{
+  "name": "reins-thread-prompt",
+  "version": "0.3.1",
+  "description": "OpenClaw plugin — per-topic system prompt overrides for Telegram forum groups",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "pack": "npm run build && npm pack",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist/",
+    "openclaw.plugin.json"
+  ],
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2025.1.0"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"],
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "topics": {
+          "type": "array",
+          "description": "Fallback flat list of per-topic prompt overrides used if API polling is unavailable.",
+          "items": {
+            "type": "object",
+            "required": ["chatId", "threadId", "prompt"],
+            "properties": {
+              "chatId": { "type": "string" },
+              "threadId": { "type": "number" },
+              "prompt": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "license": "MIT"
+}

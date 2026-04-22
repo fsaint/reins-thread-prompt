@@ -1,0 +1,28 @@
+{
+  "id": "reins-thread-prompt",
+  "name": "Reins Thread Prompt",
+  "version": "0.3.1",
+  "description": "Injects per-topic system prompt overrides for Telegram forum topics, polling the Reins API for live updates.",
+  "extensions": [
+    "./dist/index.js"
+  ],
+  "slots": [],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "topics": {
+        "type": "array",
+        "description": "Fallback flat list of per-topic prompt overrides used if API polling is unavailable.",
+        "items": {
+          "type": "object",
+          "required": ["chatId", "threadId", "prompt"],
+          "properties": {
+            "chatId": { "type": "string" },
+            "threadId": { "type": "number" },
+            "prompt": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
